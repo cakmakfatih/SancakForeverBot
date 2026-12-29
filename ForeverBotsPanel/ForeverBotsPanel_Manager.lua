@@ -439,18 +439,15 @@ local function Counts()
     return online, inGroup, saved
 end
 
--- the counters in the header: bots with you, all bots and online, alts in the world as bots
+-- the counters in the header: bots with you, all bots and online
 local function RefreshCounters()
     if not win then return end
     local online, inGroup = Counts()
     win.pWith:Set(T("%d with you"):format(inGroup), UI.THEME.text, nil, inGroup > 0 and UI.THEME.ok or UI.THEME.muted)
     win.pAll:Set(T("%d bots, %d online"):format(#M.bots, online), UI.THEME.text, I .. "INV_Misc_Head_ClockworkGnome_01")
-    local alts = M.altsActive
-    win.pAlts:Set(alts and T("Alts: %d active"):format(alts) or T("Alts"), UI.THEME.text, I .. "INV_Misc_GroupNeedMore")
-    win.pAlts:ClearAllPoints()
-    win.pAlts:SetPoint("RIGHT", win.refreshBtn, "LEFT", -10, 0)
+    if win.pAlts then win.pAlts:Hide() end
     win.pAll:ClearAllPoints()
-    win.pAll:SetPoint("RIGHT", win.pAlts, "LEFT", -6, 0)
+    win.pAll:SetPoint("RIGHT", win.refreshBtn, "LEFT", -10, 0)
     win.pWith:ClearAllPoints()
     win.pWith:SetPoint("RIGHT", win.pAll, "LEFT", -6, 0)
 end
@@ -1702,8 +1699,7 @@ local function OnPush(fields)
     end
     if severity == "warn" or severity == "error" then alts.msgColor = UI.THEME.bad end
     if win and M.section == "alts" then sections.alts.refresh() end
-    After(2, function() RequestAlts(); M.RequestRoster() end)
-    After(6, RequestAlts)
+    After(2, function() M.RequestRoster() end)
 end
 
 sections.alts = {
@@ -2327,7 +2323,6 @@ local NAV = {
     { key = "bots",  label = "My Bots",  icon = I .. "INV_Misc_Head_ClockworkGnome_01", tip = "Every bot you own: pick one to see its gear, quests, spec and class options." },
     { key = "saved", label = "Saved",    icon = I .. "INV_Letter_15", tip = "Only the bots on your saved list (Call Saved on the TEAM tab brings them)." },
     { key = "gquests", label = "Group Quests", icon = I .. "INV_Misc_Book_08", tip = "Every quest of you and your bots in the group: who has it, how far each bot is, who is done. Share, accept, turn in, use the quest item." },
-    { key = "alts",  label = "Alts",     icon = I .. "INV_Misc_GroupNeedMore", tip = "The other characters of your account: log one in as a bot or out again." },
     { key = "stats", label = "Overview", icon = I .. "INV_Misc_Spyglass_02", tip = "Your bots in numbers: online, with you, roles in your group, classes." },
 }
 
@@ -2346,6 +2341,7 @@ end
 
 local function ShowSection(key)
     if not win then return end
+    if key == "alts" then key = "bots" end
     local previous = M.section
     M.section = key
     local roster = (key == "bots" or key == "saved")
@@ -2499,8 +2495,7 @@ local function Build()
     end)
     f.refreshBtn = refresh
     f.pWith, f.pAll, f.pAlts = Pill(head), Pill(head), Pill(head)
-    f.pAlts:EnableMouse(true)
-    f.pAlts:SetScript("OnMouseUp", function() ShowSection("alts") end)
+    f.pAlts:Hide()
 
     -- side bar: the sections, one icon each, the open one lit with a gold bar
     local side = CreateFrame("Frame", nil, f)
@@ -2815,7 +2810,7 @@ local function Build()
         if ns.Creator and ns.Creator.QueryEnabled then
             ns.Creator.QueryEnabled(function(on) if on ~= nil then self.newBot:SetCreatorOn(on) end end)
         end
-        M.Relabel(); M.RequestRoster(); RequestAlts()
+        M.Relabel(); M.RequestRoster()
         if PlaySound and SOUNDKIT and SOUNDKIT.IG_CHARACTER_INFO_OPEN then pcall(PlaySound, SOUNDKIT.IG_CHARACTER_INFO_OPEN) end
     end)
     f:SetScript("OnHide", function()

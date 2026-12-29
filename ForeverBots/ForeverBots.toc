@@ -31,5 +31,4 @@ ForeverBots_Finder.lua
 ForeverBots_Place.lua
 ForeverBots_Trade.lua
 ForeverBots_MicroMenu.lua
-ForeverBots_Self.lua
 ForeverBots_Panels.lua

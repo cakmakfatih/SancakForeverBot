@@ -4,7 +4,8 @@ Updated **ForeverBotsPanel** (`v2.11.0`) client add-on for **PlayerbotV2** on Wo
 
 ## Features & Updates
 
-- Full **PlayerbotV2** control panel and movable mini bar (`/fbp`): group orders, formations & spacing, tank/raid markers, per-bot controls, macros & keybinds, group quests, inventory/equipment, and professions.
+- Full **PlayerbotV2** control panel and movable mini bar (`/fbp`): group orders, formations & spacing, tank/raid markers, per-bot controls, macros & keybinds, group quests, inventory/equipment, professions, and a live **Spells** tab.
+- **Spells** tab inside `/fbp bots`: displays all active bot spells and active pet spells with exact Spell IDs, real tooltips, search/filter (`All` / `Bot` / `Pet`), one-click cast, right-click pet autocast toggle, and Shift-click ID printing.
 - Full two-word character name (`FirstName LastName`) unit and roster matching (`UnitOf`, `UnitOfName`) for 3D models and group lookups.
 - Removed the **Alts** tab and header counter so player characters are never summoned as bots.
 - Completely standalone — no companion add-on required.

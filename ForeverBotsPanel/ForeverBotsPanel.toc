@@ -24,6 +24,7 @@ ForeverBotsPanel_Team.lua
 ForeverBotsPanel_Manager.lua
 ForeverBotsPanel_Recruit.lua
 ForeverBotsPanel_Inventory.lua
+ForeverBotsPanel_Spells.lua
 ForeverBotsPanel_Equipment.lua
 ForeverBotsPanel_Professions.lua
 ForeverBotsPanel_Camp.lua
